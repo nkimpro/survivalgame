@@ -68,9 +68,11 @@ foreach ($kit in $KitSpecs) {
     $targetDir = Join-Path $Game ("assets\props\" + $kit.Target)
     if (!(Test-Path $sourceDir)) { throw "Не найден набор Kenney: $sourceDir" }
     if (Test-Path $targetDir) { Remove-Item $targetDir -Recurse -Force }
-    New-Item -ItemType Directory -Path (Split-Path $targetDir -Parent) -Force | Out-Null
-    Copy-Item $sourceDir $targetDir -Recurse -Force
-    $fixed = @(Get-ChildItem $targetDir -File -Filter "*.glb" | ForEach-Object { $_.BaseName })
+    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+    Copy-Item (Join-Path $sourceDir "*") $targetDir -Recurse -Force
+    $models = @(Get-ChildItem $targetDir -File -Filter "*.glb")
+    if ($models.Count -eq 0) { throw "В наборе Kenney нет GLB-моделей: $sourceDir" }
+    $fixed = @($models | ForEach-Object { $_.BaseName })
     $existing = @($KitsDoc.kits | Where-Object { $_.id -eq $kit.Id })
     if ($existing.Count -eq 0) {
         $entry = [pscustomobject]@{
