@@ -29,6 +29,6 @@ The `zz_sosnovka.json` map uses the existing Zombie Zone map-document format and
 
 ## Zombie Zone Maps format
 
-- Source: https://github.com/zees-games/zombie-zone-maps
+- Source: https://github.com/zees-games/zombie-zone-maps (schema reference commit `7e48cf33cba33958b70bd84f7d5b9f2dbe131fc7`)
 - License: MIT.
-- This build uses the upstream map-document format only. The setup script removes the upstream community map conversions and their world packs from the playable project, retaining only the original `zz_sosnovka.json` map authored for this repository. This avoids bundling maps whose source licences are missing or non-commercial.
+- This build uses the upstream map-document format only. The setup script does not download the upstream community map pack. It installs only the original `zz_sosnovka.json` map authored for this repository. This avoids bundling maps whose source licences are missing or non-commercial.

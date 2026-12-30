@@ -4,7 +4,7 @@
 
 ## Запуск на Windows
 
-Требуется Git, PowerShell и Godot 4.7.x. Первый запуск загружает исходный проект, его addon-зависимости и большие пакеты моделей/звука (порядка 1.6 ГБ дополнительных content stores); импорт моделей может занять несколько минут. Если Godot не находится в PATH, перед запуском укажи `$env:GODOT = "D:\\путь\\Godot_v4.7.2-stable_win64.exe"`.
+Требуется Git, PowerShell и Godot 4.7.x. Первый запуск загружает исходный проект и его addon-зависимости; community map pack не скачивается. Импорт выбранных Kenney GLB-моделей может занять несколько минут. Если Godot не находится в PATH, перед запуском укажи `$env:GODOT = "D:\\путь\\Godot_v4.7.2-stable_win64.exe"`.
 
 1. Клонируй этот репозиторий с подмодулями:
    `git clone --recurse-submodules https://github.com/nkimpro/survivalgame.git`
@@ -16,7 +16,7 @@
 - получает Zombie Zone и его проверенные зависимости через официальный GameSpice bootstrap;
 - подключает готовые Kenney City Kit Suburban, Commercial, Industrial, Modular Buildings и City Roads;
 - импортирует модели в Godot и пересчитывает физические габариты через штатный `tools/measure_props.gd`;
-- устанавливает карту «Сосновка», удаляет из игровой папки сторонние community-карты с неясными/некоммерческими лицензиями и включает вид от третьего лица;
+- устанавливает только нашу карту «Сосновка» (без сторонних community-карт) и включает вид от третьего лица;
 - запускает headless-проверку карт.
 
 ## Игровая сцена
@@ -40,11 +40,10 @@
 ## Зафиксированные версии
 
 - Zombie Zone: `3bb31fe845d7fcb52ce29df85ccb06d60cae6d42`
-- zombie-zone-maps: `7e48cf33cba33958b70bd84f7d5b9f2dbe131fc7`
 - Kenney asset library: `3694c6879e487c108f55677be7dd2ca75b07cc3b`
 - GameSpice bootstrap: `42cac7d68132ce7fa3c1cc0015a27cfd32ebf434`
 
-`setup.ps1` checks out these exact upstream revisions rather than following moving `main` branches.
+`setup.ps1` checks out these exact upstream revisions rather than following moving `main` branches. The map JSON follows the MIT-licensed Zombie Zone map-document format; the community map pack itself is not downloaded.
 
 ## Технологическая база
 

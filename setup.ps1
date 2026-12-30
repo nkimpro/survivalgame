@@ -32,26 +32,19 @@ if ($LASTEXITCODE -ne 0) { throw "Не удалось настроить Kenney 
 
 Write-Host "[3/7] Получаю Zombie Zone и его зависимости..." -ForegroundColor Cyan
 $Projects = Join-Path $Bootstrap "projects"
-& (Join-Path $Bootstrap "bootstrap.ps1") -Only @("game-zombie-zone") -Projects $Projects -Jobs 4 -FetchJobs 4
+& (Join-Path $Bootstrap "bootstrap.ps1") -Only @("game-zombie-zone") -Projects $Projects -Jobs 4 -FetchJobs 4 -Min
 if ($LASTEXITCODE -ne 0) { throw "GameSpice bootstrap завершился с ошибкой." }
 
 $Projects = Join-Path $Bootstrap "projects"
 $Game = Join-Path $Projects "game-zombie-zone"
-$MapPack = Join-Path $Projects "zombie-zone-maps"
 if (!(Test-Path (Join-Path $Game "project.godot"))) { throw "Zombie Zone project.godot не найден: $Game" }
-if (!(Test-Path (Join-Path $MapPack "maps"))) { throw "Zombie Zone maps checkout не найден: $MapPack" }
 
-# Pin the upstream game and map pack. The bootstrap supplies their matching addon revisions.
+# Pin the upstream game. Its .gitignore pins the matching GameSpice addon revisions.
 $PinnedGame = "3bb31fe845d7fcb52ce29df85ccb06d60cae6d42"
-$PinnedMaps = "7e48cf33cba33958b70bd84f7d5b9f2dbe131fc7"
 git -C $Game fetch --quiet origin $PinnedGame
 if ($LASTEXITCODE -ne 0) { throw "Не удалось получить зафиксированную версию Zombie Zone." }
 git -C $Game checkout --quiet --detach $PinnedGame
 if ($LASTEXITCODE -ne 0) { throw "Не удалось переключить Zombie Zone на зафиксированный commit." }
-git -C $MapPack fetch --quiet origin $PinnedMaps
-if ($LASTEXITCODE -ne 0) { throw "Не удалось получить зафиксированную версию zombie-zone-maps." }
-git -C $MapPack checkout --quiet --detach $PinnedMaps
-if ($LASTEXITCODE -ne 0) { throw "Не удалось переключить zombie-zone-maps на зафиксированный commit." }
 
 Write-Host "[4/7] Подключаю готовые модели Kenney..." -ForegroundColor Cyan
 $KitSpecs = @(
@@ -93,13 +86,14 @@ if (Test-Path $KenneyLicense) {
 }
 Copy-Item (Join-Path $Root "THIRD_PARTY_NOTICES.md") (Join-Path $Game "THIRD_PARTY_NOTICES-NKIM.md") -Force
 
-Write-Host "[5/7] Устанавливаю карту Сосновка и исключаю карты с неясными лицензиями..." -ForegroundColor Cyan
+Write-Host "[5/7] Устанавливаю только нашу карту — без сторонних community-карт..." -ForegroundColor Cyan
 $MapSource = Join-Path $Root "content\maps\zz_sosnovka.json"
-$MapTarget = Join-Path $MapPack "maps\zz_sosnovka.json"
+$GameMaps = Join-Path $Game "maps"
+$LegacyMapPack = Join-Path $Projects "zombie-zone-maps"
 
-# zombie-zone-maps contains community conversions with missing or non-commercial licences.
-# Keep only this original map in the playable/exported maps folder; the upstream source repo remains untouched.
-foreach ($mapDir in @((Join-Path $MapPack "maps"), (Join-Path $Game "maps"))) {
+# This build does not fetch the upstream community map pack. If it exists from an older
+# setup, strip its map/world payloads from the playable project before exporting.
+foreach ($mapDir in @((Join-Path $Game "maps"), (Join-Path $LegacyMapPack "maps"))) {
     if (Test-Path $mapDir) {
         Get-ChildItem $mapDir -File -Filter "*.json" |
             Where-Object { $_.Name -ne "zz_sosnovka.json" } |
@@ -108,21 +102,11 @@ foreach ($mapDir in @((Join-Path $MapPack "maps"), (Join-Path $Game "maps"))) {
         if (Test-Path $hulls) { Remove-Item $hulls -Recurse -Force }
     }
 }
-foreach ($worldDir in @((Join-Path $MapPack "world"), (Join-Path $Game "world"))) {
+foreach ($worldDir in @((Join-Path $Game "world"), (Join-Path $LegacyMapPack "world"))) {
     if (Test-Path $worldDir) { Remove-Item $worldDir -Recurse -Force }
 }
-Copy-Item $MapSource $MapTarget -Force
-$GameMaps = Join-Path $Game "maps"
 New-Item -ItemType Directory -Path $GameMaps -Force | Out-Null
 Copy-Item $MapSource (Join-Path $GameMaps "zz_sosnovka.json") -Force
-
-$ProvidesPath = Join-Path $MapPack "provides.json"
-$Provides = Get-Content -Raw $ProvidesPath | ConvertFrom-Json
-$Provides.entries = @([pscustomobject]@{
-    kind = "map"; id = "zz_sosnovka"; name = "Сосновка"
-    scene = "maps/zz_sosnovka.json"; map_kind = "survival"
-})
-[System.IO.File]::WriteAllText($ProvidesPath, ($Provides | ConvertTo-Json -Depth 100), $utf8)
 
 $WorldConfig = Join-Path $Game "cfg\game\game-zombie-zone\config_world\game.yml"
 if (Test-Path $WorldConfig) {
