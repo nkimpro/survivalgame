@@ -20,7 +20,7 @@ Zombie Zone's art is not all under one licence. Its upstream README and `licence
 
 - Author: Kenney — https://kenney.nl
 - Assets repository: https://github.com/shorepine/kenney
-- Kits used: City Kit Suburban, City Kit Commercial, City Kit Industrial, City Kit Roads, Modular Buildings.
+- Kits used: City Kit Suburban, City Kit Commercial, City Kit Industrial, Modular Buildings.
 - License: CC0 1.0 Universal. See the upstream `LICENSE.txt` and https://creativecommons.org/publicdomain/zero/1.0/.
 
 ## Map assembly

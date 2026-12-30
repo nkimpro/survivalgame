@@ -14,7 +14,7 @@
 
 Скрипт автоматически:
 - получает Zombie Zone и его проверенные зависимости через официальный GameSpice bootstrap;
-- подключает готовые Kenney City Kit Suburban, Commercial, Industrial, Modular Buildings и City Roads;
+- подключает готовые Kenney City Kit Suburban, Commercial, Industrial и Modular Buildings;
 - импортирует модели в Godot и пересчитывает физические габариты через штатный `tools/measure_props.gd`;
 - устанавливает только нашу карту «Сосновка» (без сторонних community-карт) и включает вид от третьего лица;
 - запускает headless-проверку карт.

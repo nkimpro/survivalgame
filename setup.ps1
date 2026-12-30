@@ -27,7 +27,7 @@ if ($LASTEXITCODE -ne 0) { throw "Не удалось получить git submo
 
 Write-Host "[2/7] Ограничиваю Kenney checkout нужными 3D-наборами..." -ForegroundColor Cyan
 git -C $Kenney sparse-checkout init --cone
-git -C $Kenney sparse-checkout set 3d/city-suburban 3d/city-commercial 3d/city-industrial 3d/city-roads 3d/modular-buildings
+git -C $Kenney sparse-checkout set 3d/city-suburban 3d/city-commercial 3d/city-industrial 3d/modular-buildings
 if ($LASTEXITCODE -ne 0) { throw "Не удалось настроить Kenney sparse-checkout." }
 
 Write-Host "[3/7] Получаю Zombie Zone и его зависимости..." -ForegroundColor Cyan
@@ -51,7 +51,6 @@ $KitSpecs = @(
     @{ Id = "village_suburban"; Source = "city-suburban"; Target = "village_suburban"; Scale = 1.0; Credit = "Kenney City Kit Suburban (CC0 1.0)" },
     @{ Id = "village_commercial"; Source = "city-commercial"; Target = "village_commercial"; Scale = 1.0; Credit = "Kenney City Kit Commercial (CC0 1.0)" },
     @{ Id = "village_industrial"; Source = "city-industrial"; Target = "village_industrial"; Scale = 1.0; Credit = "Kenney City Kit Industrial (CC0 1.0)" },
-    @{ Id = "village_roads"; Source = "city-roads"; Target = "village_roads"; Scale = 7.5; Credit = "Kenney City Kit Roads (CC0 1.0)" },
     @{ Id = "village_modular"; Source = "modular-buildings"; Target = "village_modular"; Scale = 1.0; Credit = "Kenney Modular Buildings (CC0 1.0)" }
 )
 $KitsPath = Join-Path $Game "props\kits.json"
