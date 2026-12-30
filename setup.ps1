@@ -6,6 +6,7 @@ $Bootstrap = Join-Path $Root "vendor\gs-bootstrap"
 $Kenney = Join-Path $Root "vendor\kenney"
 
 function Resolve-Godot {
+    if ($env:GODOT -and (Test-Path $env:GODOT)) { return $env:GODOT }
     $cmd = Get-Command godot -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
     $console = Get-Command godot_console -ErrorAction SilentlyContinue
@@ -30,7 +31,8 @@ git -C $Kenney sparse-checkout set 3d/city-suburban 3d/city-commercial 3d/city-i
 if ($LASTEXITCODE -ne 0) { throw "Не удалось настроить Kenney sparse-checkout." }
 
 Write-Host "[3/7] Получаю Zombie Zone и его зависимости..." -ForegroundColor Cyan
-& (Join-Path $Bootstrap "bootstrap.ps1") -Only @("game-zombie-zone")
+$Projects = Join-Path $Bootstrap "projects"
+& (Join-Path $Bootstrap "bootstrap.ps1") -Only @("game-zombie-zone") -Projects $Projects -Jobs 4 -FetchJobs 4
 if ($LASTEXITCODE -ne 0) { throw "GameSpice bootstrap завершился с ошибкой." }
 
 $Projects = Join-Path $Bootstrap "projects"

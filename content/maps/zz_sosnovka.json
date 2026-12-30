@@ -417,6 +417,42 @@
       "yaw": 0
     },
     {
+      "id": "village_modular_building-block",
+      "at": [
+        -62,
+        0,
+        51
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "village_modular_building-corner-bottom",
+      "at": [
+        -59,
+        0,
+        54
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "village_modular_building-window",
+      "at": [
+        62,
+        0,
+        54
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "village_modular_building-door",
+      "at": [
+        65,
+        0,
+        50
+      ],
+      "yaw": 270
+    },
+    {
       "id": "cars_sedan",
       "at": [
         -6,
