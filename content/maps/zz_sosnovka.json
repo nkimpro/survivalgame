@@ -264,7 +264,7 @@
   ],
   "props": [
     {
-      "id": "village_modular_building_sample_tower_a",
+      "id": "village_modular_building-sample-tower-a",
       "at": [
         -27,
         0,
@@ -273,7 +273,7 @@
       "yaw": 0
     },
     {
-      "id": "village_modular_building_sample_tower_b",
+      "id": "village_modular_building-sample-tower-b",
       "at": [
         27,
         0,
@@ -282,7 +282,7 @@
       "yaw": 180
     },
     {
-      "id": "village_modular_building_sample_tower_c",
+      "id": "village_modular_building-sample-tower-c",
       "at": [
         -27,
         0,
@@ -291,7 +291,7 @@
       "yaw": 90
     },
     {
-      "id": "village_modular_building_sample_tower_d",
+      "id": "village_modular_building-sample-tower-d",
       "at": [
         27,
         0,
@@ -300,7 +300,7 @@
       "yaw": -90
     },
     {
-      "id": "village_suburban_building_type_a",
+      "id": "village_suburban_building-type-a",
       "at": [
         -48,
         0,
@@ -309,7 +309,7 @@
       "yaw": 90
     },
     {
-      "id": "village_suburban_building_type_c",
+      "id": "village_suburban_building-type-c",
       "at": [
         48,
         0,
@@ -318,7 +318,7 @@
       "yaw": -90
     },
     {
-      "id": "village_suburban_building_type_e",
+      "id": "village_suburban_building-type-e",
       "at": [
         -48,
         0,
@@ -327,7 +327,7 @@
       "yaw": 90
     },
     {
-      "id": "village_suburban_building_type_g",
+      "id": "village_suburban_building-type-g",
       "at": [
         48,
         0,
@@ -336,7 +336,7 @@
       "yaw": -90
     },
     {
-      "id": "village_suburban_building_type_k",
+      "id": "village_suburban_building-type-k",
       "at": [
         -49,
         0,
@@ -345,7 +345,7 @@
       "yaw": 0
     },
     {
-      "id": "village_suburban_building_type_m",
+      "id": "village_suburban_building-type-m",
       "at": [
         49,
         0,
@@ -354,7 +354,7 @@
       "yaw": 180
     },
     {
-      "id": "village_commercial_building_a",
+      "id": "village_commercial_building-a",
       "at": [
         0,
         0,
@@ -363,7 +363,7 @@
       "yaw": 0
     },
     {
-      "id": "village_commercial_building_c",
+      "id": "village_commercial_building-c",
       "at": [
         -15,
         0,
@@ -372,7 +372,7 @@
       "yaw": 90
     },
     {
-      "id": "village_commercial_building_h",
+      "id": "village_commercial_building-h",
       "at": [
         15,
         0,
@@ -381,7 +381,7 @@
       "yaw": -90
     },
     {
-      "id": "village_commercial_building_f",
+      "id": "village_commercial_building-f",
       "at": [
         0,
         0,
@@ -390,7 +390,7 @@
       "yaw": 180
     },
     {
-      "id": "village_industrial_building_k",
+      "id": "village_industrial_building-k",
       "at": [
         -66,
         0,
@@ -399,7 +399,7 @@
       "yaw": 90
     },
     {
-      "id": "village_industrial_building_m",
+      "id": "village_industrial_building-m",
       "at": [
         66,
         0,

@@ -114,6 +114,16 @@ if ($LASTEXITCODE -ne 0) { throw "Godot import failed with exit code $LASTEXITCO
 & $Godot --headless --path $Game --script tools/measure_props.gd
 if ($LASTEXITCODE -ne 0) { throw "Kenney prop measurement failed with exit code $LASTEXITCODE" }
 
+$Catalogue = Get-Content -Raw (Join-Path $Game "props\catalogue.json") | ConvertFrom-Json
+$KnownProps = @{}
+foreach ($prop in $Catalogue.props) { $KnownProps[$prop.id] = $true }
+$MapDoc = Get-Content -Raw $MapSource | ConvertFrom-Json
+$MissingProps = @($MapDoc.props | Where-Object { !$KnownProps.ContainsKey($_.id) })
+if ($MissingProps.Count -gt 0) {
+    $names = ($MissingProps | ForEach-Object { $_.id }) -join ", "
+    throw "В каталоге отсутствуют модели карты: $names"
+}
+
 Write-Host "[7/7] Проверяю карту штатным headless-тестом..." -ForegroundColor Cyan
 & $Godot --headless --path $Game res://examples/headless_maps.tscn
 if ($LASTEXITCODE -ne 0) { throw "Zombie Zone headless map validation failed with exit code $LASTEXITCODE" }
