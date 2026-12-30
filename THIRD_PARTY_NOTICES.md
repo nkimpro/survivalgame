@@ -26,3 +26,9 @@ Zombie Zone's art is not all under one licence. Its upstream README and `licence
 ## Map assembly
 
 The `zz_sosnovka.json` map uses the existing Zombie Zone map-document format and existing game props. Its building, vehicle, road, vegetation and street-furniture models are imported from the sources above or the Zombie Zone CC0 catalogue. No custom 3D mesh assets are authored in this repository.
+
+## Zombie Zone Maps format
+
+- Source: https://github.com/zees-games/zombie-zone-maps
+- License: MIT.
+- This build uses the upstream map-document format only. The setup script removes the upstream community map conversions and their world packs from the playable project, retaining only the original `zz_sosnovka.json` map authored for this repository. This avoids bundling maps whose source licences are missing or non-commercial.

@@ -92,9 +92,24 @@ if (Test-Path $KenneyLicense) {
     Copy-Item $KenneyLicense (Join-Path $Game "assets\props\KENNEY-LICENSE.txt") -Force
 }
 
-Write-Host "[5/7] Устанавливаю карту Сосновка и вид от третьего лица..." -ForegroundColor Cyan
+Write-Host "[5/7] Устанавливаю карту Сосновка и исключаю карты с неясными лицензиями..." -ForegroundColor Cyan
 $MapSource = Join-Path $Root "content\maps\zz_sosnovka.json"
 $MapTarget = Join-Path $MapPack "maps\zz_sosnovka.json"
+
+# zombie-zone-maps contains community conversions with missing or non-commercial licences.
+# Keep only this original map in the playable/exported maps folder; the upstream source repo remains untouched.
+foreach ($mapDir in @((Join-Path $MapPack "maps"), (Join-Path $Game "maps"))) {
+    if (Test-Path $mapDir) {
+        Get-ChildItem $mapDir -File -Filter "*.json" |
+            Where-Object { $_.Name -ne "zz_sosnovka.json" } |
+            Remove-Item -Force
+        $hulls = Join-Path $mapDir "hulls"
+        if (Test-Path $hulls) { Remove-Item $hulls -Recurse -Force }
+    }
+}
+foreach ($worldDir in @((Join-Path $MapPack "world"), (Join-Path $Game "world"))) {
+    if (Test-Path $worldDir) { Remove-Item $worldDir -Recurse -Force }
+}
 Copy-Item $MapSource $MapTarget -Force
 $GameMaps = Join-Path $Game "maps"
 New-Item -ItemType Directory -Path $GameMaps -Force | Out-Null
@@ -102,13 +117,11 @@ Copy-Item $MapSource (Join-Path $GameMaps "zz_sosnovka.json") -Force
 
 $ProvidesPath = Join-Path $MapPack "provides.json"
 $Provides = Get-Content -Raw $ProvidesPath | ConvertFrom-Json
-if (@($Provides.entries | Where-Object { $_.id -eq "zz_sosnovka" }).Count -eq 0) {
-    $Provides.entries = @($Provides.entries) + [pscustomobject]@{
-        kind = "map"; id = "zz_sosnovka"; name = "Сосновка"
-        scene = "maps/zz_sosnovka.json"; map_kind = "survival"
-    }
-    [System.IO.File]::WriteAllText($ProvidesPath, ($Provides | ConvertTo-Json -Depth 100), $utf8)
-}
+$Provides.entries = @([pscustomobject]@{
+    kind = "map"; id = "zz_sosnovka"; name = "Сосновка"
+    scene = "maps/zz_sosnovka.json"; map_kind = "survival"
+})
+[System.IO.File]::WriteAllText($ProvidesPath, ($Provides | ConvertTo-Json -Depth 100), $utf8)
 
 $WorldConfig = Join-Path $Game "cfg\game\game-zombie-zone\config_world\game.yml"
 if (Test-Path $WorldConfig) {
