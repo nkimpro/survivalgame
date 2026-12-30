@@ -39,6 +39,18 @@ $MapPack = Join-Path $Projects "zombie-zone-maps"
 if (!(Test-Path (Join-Path $Game "project.godot"))) { throw "Zombie Zone project.godot не найден: $Game" }
 if (!(Test-Path (Join-Path $MapPack "maps"))) { throw "Zombie Zone maps checkout не найден: $MapPack" }
 
+# Pin the upstream game and map pack. The bootstrap supplies their matching addon revisions.
+$PinnedGame = "3bb31fe845d7fcb52ce29df85ccb06d60cae6d42"
+$PinnedMaps = "7e48cf33cba33958b70bd84f7d5b9f2dbe131fc7"
+git -C $Game fetch --quiet origin $PinnedGame
+if ($LASTEXITCODE -ne 0) { throw "Не удалось получить зафиксированную версию Zombie Zone." }
+git -C $Game checkout --quiet --detach $PinnedGame
+if ($LASTEXITCODE -ne 0) { throw "Не удалось переключить Zombie Zone на зафиксированный commit." }
+git -C $MapPack fetch --quiet origin $PinnedMaps
+if ($LASTEXITCODE -ne 0) { throw "Не удалось получить зафиксированную версию zombie-zone-maps." }
+git -C $MapPack checkout --quiet --detach $PinnedMaps
+if ($LASTEXITCODE -ne 0) { throw "Не удалось переключить zombie-zone-maps на зафиксированный commit." }
+
 Write-Host "[4/7] Подключаю готовые модели Kenney..." -ForegroundColor Cyan
 $KitSpecs = @(
     @{ Id = "village_suburban"; Source = "city-suburban"; Target = "village_suburban"; Scale = 1.0; Credit = "Kenney City Kit Suburban (CC0 1.0)" },

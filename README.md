@@ -37,6 +37,15 @@
 
 Точные назначения клавиш можно посмотреть в игровых настройках управления.
 
+## Зафиксированные версии
+
+- Zombie Zone: `3bb31fe845d7fcb52ce29df85ccb06d60cae6d42`
+- zombie-zone-maps: `7e48cf33cba33958b70bd84f7d5b9f2dbe131fc7`
+- Kenney asset library: `3694c6879e487c108f55677be7dd2ca75b07cc3b`
+- GameSpice bootstrap: `42cac7d68132ce7fa3c1cc0015a27cfd32ebf434`
+
+`setup.ps1` checks out these exact upstream revisions rather than following moving `main` branches.
+
 ## Технологическая база
 
 - Godot 4.7.x
