@@ -10,7 +10,7 @@
    `git clone --recurse-submodules https://github.com/nkimpro/survivalgame.git`
 2. Открой папку репозитория в PowerShell.
 3. Выполни `Set-ExecutionPolicy -Scope Process Bypass`, затем `./setup.ps1`.
-4. После завершения выполни `./play.ps1`.
+4. После завершения выполни `./play.ps1`. Он запускает игру штатной командой GameSpice bootstrap (офлайн-режим с ботами), а не открывает пустой редактор.
 
 Скрипт автоматически:
 - получает Zombie Zone и его проверенные зависимости через официальный GameSpice bootstrap;
