@@ -1,49 +1,51 @@
-# AFTERMATH — Последний посёлок
+# AFTERMATH — Сосновка
 
-A third-person survival-horror prototype set in a fictional Russian rural settlement after a catastrophic outbreak.
+Это игровой проект на базе **готового открытого проекта Zombie Zone**, а не самодельная демка из примитивов. Камера от третьего лица уже реализована в исходном движке; в локальной сборке она включается по умолчанию. Зомби, анимации, оружие, бой, инвентарь, волны, HUD, сетевой/офлайн-режим и физика берутся из существующего проекта.
 
-## Current prototype
+## Запуск на Windows
 
-- Godot 4.x / GDScript, desktop-first.
-- Third-person movement, mouse orbit camera, sprint, jump.
-- Melee attack and basic infected chase/attack AI.
-- Health and stamina HUD, death/restart loop.
-- Blockout settlement: Soviet apartment blocks, private houses and yards, school, two shops, clinic, bus stop, damaged buildings, road, abandoned cars, utility poles and trees.
-- Atmospheric lighting, sky and fog.
+Требуется Git, PowerShell и Godot 4.7.x.
 
-All current geometry is generated procedurally at runtime. It is a gameplay blockout, not final production art.
+1. Клонируй этот репозиторий с подмодулями:
+   `git clone --recurse-submodules https://github.com/nkimpro/survivalgame.git`
+2. Открой папку репозитория в PowerShell.
+3. Выполни `Set-ExecutionPolicy -Scope Process Bypass`, затем `./setup.ps1`.
+4. После завершения выполни `./play.ps1`.
 
-## Run
+Скрипт автоматически:
+- получает Zombie Zone и его проверенные зависимости через официальный GameSpice bootstrap;
+- подключает готовые Kenney City Kit Suburban, Commercial, Industrial, Modular Buildings и City Roads;
+- импортирует модели в Godot и пересчитывает физические габариты через штатный `tools/measure_props.gd`;
+- устанавливает карту «Сосновка» и включает вид от третьего лица;
+- запускает headless-проверку карт.
 
-1. Install Godot 4.4 or newer (4.x).
-2. Import the project.godot file.
-3. Press F5 / Run Project.
+## Игровая сцена
 
-## Controls
+**Сосновка** — небольшой посёлок с несколькими панельными башнями, частными домами, общественными зданиями, магазинами, центральной дорогой, дворами, уличным освещением, машинами, деревьями и заброшенной промзоной. Вокруг — заражённые, спящие зомби и волны нападений.
 
-| Action | Input |
-|---|---|
-| Move | WASD |
-| Sprint | Shift |
-| Jump | Space |
-| Look | Mouse |
-| Melee | Left mouse / F |
-| Interact | E |
-| Release/capture mouse | Esc |
-| Restart after death | R |
+Здания, машины, деревья, фонари и окружение — импортированные модели из существующих CC0-наборов. Скрипт не генерирует самодельные 3D-модели. Геометрия карты и навигационные данные используют штатный формат Zombie Zone.
 
-## Roadmap
+## Управление
 
-1. Replace blockout geometry with licensed modular Russian/Soviet environment assets.
-2. Add real character rigs, locomotion/attack/death animations and audio.
-3. Add navigation-based infected AI, perception, groups, indoor traversal and hit reactions.
-4. Add loot, inventory, weapons, crafting, doors, searchable interiors and safehouse.
-5. Add save/load, quests, weather, day/night, optimization and automated project validation.
+- WASD — движение
+- Мышь — обзор
+- F5 — переключение вида от первого/третьего лица
+- ЛКМ — стрельба
+- E — взаимодействие
+- Shift — бег
+- Esc — меню / освобождение курсора
 
-## Reuse and licensing
+Точные назначения клавиш можно посмотреть в игровых настройках управления.
 
-Potential reference implementations to audit before integration:
-- GDQuest Godot 4 third-person controller — MIT code; CC-BY 4.0 assets: https://github.com/gdquest-demos/godot-4-3d-third-person-controller
-- Zombie Zone — MIT, Godot 4.7; useful for zombie director and combat architecture, but its co-op shooter structure is not a drop-in open-world survival framework: https://github.com/zees-games/game-zombie-zone
+## Технологическая база
 
-No third-party source or asset has been copied into this first commit. Integrations should be pinned to a commit and credited in THIRD_PARTY_NOTICES.md after compatibility and license review.
+- Godot 4.7.x
+- [Zombie Zone](https://github.com/zees-games/game-zombie-zone) — MIT: готовая игра, NPC, AI, оружие, анимации, survival waves, third-person camera mode
+- [GameSpice bootstrap](https://github.com/gamespice-platform/bootstrap) — MIT: получение и подключение проверенных зависимостей
+- [Kenney 3D assets](https://github.com/shorepine/kenney) — CC0 1.0: готовые модели окружения
+
+Подробности лицензий — в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Важно
+
+Это уже не пустой репозиторий и не процедурный кубический greybox: он собирает готовую игровую основу и готовые модели. Это **играбельный вертикальный срез**, а не заявление о готовности коммерческого Steam-релиза. Финальный production-уровень требует отдельной художественной полировки, уникальных интерьеров, аудио и QA на целевом железе.

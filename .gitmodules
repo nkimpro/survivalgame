@@ -1,0 +1,8 @@
+[submodule "vendor/gs-bootstrap"]
+	path = vendor/gs-bootstrap
+	url = https://github.com/gamespice-platform/bootstrap.git
+	shallow = true
+[submodule "vendor/kenney"]
+	path = vendor/kenney
+	url = https://github.com/shorepine/kenney.git
+	shallow = true
