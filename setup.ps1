@@ -91,6 +91,7 @@ $KenneyLicense = Join-Path $Kenney "LICENSE.txt"
 if (Test-Path $KenneyLicense) {
     Copy-Item $KenneyLicense (Join-Path $Game "assets\props\KENNEY-LICENSE.txt") -Force
 }
+Copy-Item (Join-Path $Root "THIRD_PARTY_NOTICES.md") (Join-Path $Game "THIRD_PARTY_NOTICES-NKIM.md") -Force
 
 Write-Host "[5/7] Устанавливаю карту Сосновка и исключаю карты с неясными лицензиями..." -ForegroundColor Cyan
 $MapSource = Join-Path $Root "content\maps\zz_sosnovka.json"
