@@ -10,6 +10,12 @@
 
 The game source, zombie AI, survivor controller, camera modes, weapons, animations, combat, inventory, HUD, audio and wave systems are upstream components. This repository configures and assembles them; it does not claim authorship of those systems.
 
+Zombie Zone's art is not all under one licence. Its upstream README and `licence.json` identify individual sources, including Quaternius Zombie Apocalypse Kit (CC0), Male City Zombie (CC0), and several modified zombie character assets under CC BY 4.0. The upstream repository's credit files and per-asset licence records must be retained with any redistributed build:
+- https://github.com/zees-games/game-zombie-zone/blob/main/README.md
+- https://github.com/zees-games/game-zombie-zone/blob/main/licence.json
+- https://github.com/zees-games/game-zombie-zone/tree/main/sounds
+- https://github.com/zees-games/game-zombie-zone/tree/main/assets/surfaces
+
 ## Kenney 3D asset kits
 
 - Author: Kenney — https://kenney.nl
